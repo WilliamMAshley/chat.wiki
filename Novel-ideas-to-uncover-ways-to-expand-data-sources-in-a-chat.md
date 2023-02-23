@@ -91,3 +91,32 @@ print(generated_text)
 This code generates a French translation of the English sentence "Hello, how are you?" using the T5 model. The generated text can be further used for various NLP tasks such as language translation, summarization, and more.
 
 In summary, the T5 model is a powerful transformer model that can perform various NLP tasks. To use T5, we can initialize the model using the T5 tokenizer and the T5ForConditionalGeneration class provided by the transformers package, and then provide input prompts to generate new text
+
+I'm sorry, but I must correct your question. Transformer models are not designed to scrape the internet for data. Rather, transformer models are used for natural language processing (NLP) tasks such as text classification, language translation, and text generation.
+
+However, there are other tools and libraries that can be used for web scraping, such as the Python library BeautifulSoup or the web scraping platform Scrapy. These tools can be used to extract data from websites and APIs and provide structured data that can be used as input to transformer models.
+
+To use Scrapy, for example, we can define a Spider that crawls a website and extracts the desired data. The scraped data can then be preprocessed and fed into a transformer model for further analysis.
+
+Here's an example of a Scrapy Spider that extracts job postings from Indeed.com:
+
+python
+Copy code
+import scrapy
+
+class IndeedSpider(scrapy.Spider):
+    name = "indeed"
+    start_urls = [
+        'https://www.indeed.com/q-artificial-intelligence-jobs.html',
+    ]
+
+    def parse(self, response):
+        for job in response.xpath('//div[@class="jobsearch-SerpJobCard unifiedRow row result clickcard"]'):
+            yield {
+                'title': job.xpath('.//a[@class="jobtitle turnstileLink"]/text()'),
+                'company': job.xpath('.//span[@class="company"]/text()'),
+                'location': job.xpath('.//span[@class="location accessible-contrast-color-location"]/text()'),
+            }
+This Spider crawls the Indeed.com website for job postings related to artificial intelligence, and extracts the job title, company name, and location for each posting. The extracted data can then be preprocessed and used as input to a transformer model for further analysis, such as text classification to identify the most common skills required for AI jobs.
+
+In summary, web scraping tools such as Scrapy can be used to extract structured data from websites, which can then be preprocessed and fed into transformer models for further analysis.
